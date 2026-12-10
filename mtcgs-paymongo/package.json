@@ -1,0 +1,14 @@
+{
+  "name": "mtcgs-paymongo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MTCGS portal with PayMongo GCash (QR Ph) payments",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node server/selftest.js"
+  }
+}

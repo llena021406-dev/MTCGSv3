@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>MTCGS - Multi-Branch Enrollment & Financial Management</title>
+<link rel="stylesheet" href="mtcgs-styles.css">
+<link rel="stylesheet" href="gcash-qr.css">
+<link rel="stylesheet" href="payment-form.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<!-- LOGIN -->
+<div id="login-screen" class="screen active auth-wrap">
+    <div class="auth-left">
+      <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+      <div class="seal-wrap"><div class="seal-r1"></div><div class="seal-r2"></div>
+        <div class="seal-inner"><span class="seal-abbr">MTCGS</span><span class="seal-yr">MMXVII</span></div>
+      </div>
+      <div class="auth-title">Mother Theresa <br>Group of Schools</div>
+      <div class="auth-sub">Enrollment &amp; Financial Management</div>
+      <div class="auth-divider"></div>
+      <div class="auth-tagline">Multi-branch school operations, finance &amp; student lifecycle.</div>
+      <div class="auth-stats">
+        <div><div class="auth-stat-val">2</div><div class="auth-stat-lbl">Branches</div></div>
+        <div class="auth-stat-div"></div>
+        <div><div class="auth-stat-val">K–12</div><div class="auth-stat-lbl">Program</div></div>
+        <div class="auth-stat-div"></div>
+        <div><div class="auth-stat-val">2017</div><div class="auth-stat-lbl">Founded</div></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-header fade-up"><h2>Welcome back</h2><p>Sign in to the MTCGS Management System</p></div>
+      <div class="form-group fade-up d1">
+        <label class="form-label" for="l-email">Email or username</label>
+        <input type="text" class="form-input" id="l-email" placeholder="you@mtcgs.edu.ph or guardian username" autocomplete="username" autocapitalize="none" spellcheck="false"/>
+        <div class="form-error" id="l-email-err">Please enter your email or username</div>
+      </div>
+      <div class="form-group fade-up d2">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.45rem">
+          <label class="form-label" style="margin:0" for="l-pwd">Password</label>
+          <button type="button" onclick="forgotPassword()" style="font-size:12px;color:var(--gold);font-weight:500;cursor:pointer;background:none;border:0;padding:0">Forgot password?</button>
+        </div>
+        <input type="password" class="form-input" id="l-pwd" placeholder="••••••••" autocomplete="current-password"/>
+        <div class="form-error" id="l-pwd-err">Incorrect password</div>
+      </div>
+      <div class="remember-row fade-up d3"><input type="checkbox" id="l-remember"/><label for="l-remember">Remember me on this device</label></div>
+      <button class="btn-auth fade-up d4" id="l-btn" onclick="doLogin()">Sign in to System</button>
+      <div class="auth-switch fade-up d5">Don't have an account? <a onclick="showScreen('register-screen')">Request access</a></div>
+      <div class="auth-legal"><button type="button" onclick="openLegal('privacy')">Privacy Policy</button><button type="button" onclick="openLegal('terms')">Terms of Service</button><button type="button" onclick="openLegal('sdk')">Third-party audit</button></div>
+    </div>
+  </div>
+  
+  <!-- REGISTER -->
+  <div id="register-screen" class="screen auth-wrap">
+    <div class="auth-left">
+      <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+      <div class="seal-wrap"><div class="seal-r1"></div><div class="seal-r2"></div>
+        <div class="seal-inner"><span class="seal-abbr">MTC</span><span class="seal-yr">MMXVII</span></div>
+      </div>
+      <div class="auth-title">Join the MTCGS<br>Management System</div>
+      <div class="auth-sub">Staff Registration Portal</div>
+      <div class="auth-divider"></div>
+      <div class="auth-tagline">New accounts require approval from a Branch Head before activation. The school then issues your @mtcgs.edu.ph portal email.</div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-header fade-up"><h2>Request Access</h2><p>Fill in your details - a Branch Head will approve your account.</p></div>
+      <div class="form-row fade-up d1">
+        <div class="form-group" style="margin-bottom:0"><label class="form-label" for="r-fname">First name</label><input type="text" class="form-input" id="r-fname" placeholder="Maria" data-rule="name" maxlength="50"/></div>
+        <div class="form-group" style="margin-bottom:0"><label class="form-label" for="r-lname">Last name</label><input type="text" class="form-input" id="r-lname" placeholder="Santos" data-rule="name" maxlength="50"/></div>
+      </div>
+      <div style="height:.75rem"></div>
+      <div class="form-group fade-up d2"><label class="form-label" for="r-email">Personal email address</label><input type="email" class="form-input" id="r-email" placeholder="maria.santos@gmail.com" maxlength="80" aria-describedby="r-email-hint"/>
+        <div class="td-muted" id="r-email-hint" style="font-size:12px;margin-top:.3rem">Use your own email. Once approved, the school issues your official @mtcgs.edu.ph email for signing in.</div></div>
+      <div class="form-group fade-up d2"><label class="form-label" for="r-role">Role applying for</label>
+        <select class="form-input" id="r-role"><option value="">Select role...</option><option value="finance">Finance / Cashier</option><option value="registrar">Registrar</option><option value="teacher">Teacher</option><option value="branch">Branch Head</option></select>
+        <div class="td-muted" style="font-size:12px;margin-top:.3rem">Parent / guardian accounts are created by the registrar at enrollment.</div>
+      </div>
+      <div class="form-group fade-up d3"><label class="form-label">Branch / Campus</label>
+        <select class="form-input" id="r-branch"><option value="">Select branch...</option><option>Patnubay</option><option>Noveleta</option></select>
+      </div>
+      <div class="form-row fade-up d3">
+        <div class="form-group" style="margin-bottom:0"><label class="form-label" for="r-pwd">Password</label><input type="password" class="form-input" id="r-pwd" placeholder="••••••••" maxlength="15" autocomplete="new-password"/></div>
+        <div class="form-group" style="margin-bottom:0"><label class="form-label" for="r-pwd2">Confirm password</label><input type="password" class="form-input" id="r-pwd2" placeholder="••••••••" maxlength="15" autocomplete="new-password"/></div>
+      </div>
+      <div class="td-muted" style="font-size:12px;margin-top:.4rem">8–15 characters, with an uppercase letter, a lowercase letter and a number.</div>
+      <div style="height:.75rem"></div>
+      <div style="display:flex;gap:.5rem;align-items:flex-start;margin:.5rem 0"><input type="checkbox" id="r-consent" style="margin-top:.25rem"><label for="r-consent" style="font-size:12.5px">I have read the <a href="#" onclick="openLegal('privacy');return false">Privacy Policy</a> and <a href="#" onclick="openLegal('terms');return false">Terms of Service</a> and agree to the use of my details for school account administration.</label></div>
+      <div class="form-error" id="r-err" style="margin-bottom:.5rem" role="alert"></div>
+      <button class="btn-auth fade-up d4" id="r-btn" onclick="doRegister()">Submit Registration Request</button>
+      <div class="auth-switch">Already have an account? <a onclick="showScreen('login-screen')">Sign in</a></div>
+    </div>
+  </div>
+  
+  <!-- APP -->
+  <div id="app-screen">
+    <nav class="sidebar" id="sidebar">
+      <div class="sb-brand" role="link" tabindex="0" aria-label="Go to Dashboard" title="Go to Dashboard" onclick="navigate('dashboard')">
+        <div class="sb-seal"><span>MTC</span></div>
+        <div class="sb-brand-text"><h3>MTCGS System</h3><p>v2.0 - Multi-Branch</p></div>
+      </div>
+      <div class="sb-branch-pill"><div class="sb-branch-dot"></div><div class="sb-branch-name" id="sb-branch-name">Patnubay</div></div>
+      <div id="sidebar-nav"></div>
+      <div class="sb-footer">
+        <div class="user-card">
+          <div class="user-av" id="sb-av">FO</div>
+          <div><div class="user-name" id="sb-name">Finance Officer</div><div class="user-role" id="sb-role">Patnubay</div></div>
+          <button class="logout-btn" onclick="doLogout()" title="Log out" aria-label="Log out">
+            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="sb-backdrop" onclick="toggleSidebar()" aria-hidden="true"></div>
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:.6rem;flex:1;min-width:0">
+          <button class="btn-icon" onclick="toggleSidebar()" style="flex-shrink:0" aria-label="Show or hide menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <button type="button" class="topbar-logo" onclick="navigate('dashboard')" aria-label="Go to Dashboard" title="Go to Dashboard"><span class="sb-seal"><span>MTC</span></span><span class="topbar-logo-txt">MTCGS</span></button>
+          <div class="topbar-title" id="page-title">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="school-badge">S.Y. 2026–2027</div>
+          <div class="topbar-btn" id="notif-btn" onclick="toggleNotif()" style="position:relative">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <div class="notif-dot"></div>
+            <div class="notif-dropdown" id="notif-dropdown" style="display:none">
+              <div class="notif-header"><span style="font-weight:600;font-size:13px;color:var(--navy)">Notifications</span><button class="link-btn btn-sm" onclick="markAllRead(event)">Mark all read</button></div>
+              <div id="notif-list"></div>
+            </div>
+          </div>
+          <div class="topbar-av" id="topbar-av" onclick="navigate('profile')">FO</div>
+        </div>
+      </header>
+      <main class="page-content" id="main-content" tabindex="-1"></main>
+      <footer class="legal-foot"><span>© Mother Theresa Colegio Group of Schools</span><button type="button" onclick="openLegal('privacy')">Privacy Policy</button><button type="button" onclick="openLegal('terms')">Terms of Service</button><button type="button" onclick="openLegal('sdk')">Third-party audit</button><button type="button" onclick="openLegal('keys')">Keyboard help</button></footer>
+    </div>
+  </div>
+  
+  <!-- MODAL: RECORD PAYMENT (logic in payment-form.js) -->
+  <div class="modal-overlay" id="modal-payment">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Record Payment</div>
+        <button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-payment')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+
+      <form class="modal-body pay-form" id="pay-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="pay-search">Student</label>
+          <input type="search" class="form-input" id="pay-search" placeholder="Search by name or LRN" autocomplete="off">
+          <select class="form-input pay-student" id="pay-student" aria-label="Student"></select>
+        </div>
+
+        <div class="pay-summary" id="pay-summary" aria-live="polite" hidden></div>
+
+        <div class="form-group">
+          <label class="form-label" for="pay-amount">Amount (₱)</label>
+          <div class="pay-amount-row">
+            <input type="number" class="form-input" id="pay-amount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal">
+            <button type="button" class="btn-outline btn-sm" id="pay-full">Full balance</button>
+          </div>
+          <p class="pay-hint" id="pay-after" aria-live="polite"></p>
+        </div>
+
+        <fieldset class="pay-channels">
+          <legend class="form-label">Paid through</legend>
+          <div class="pay-channel-options">
+            <label class="pay-channel"><input type="radio" name="pay-channel" value="cash" checked><span>Cash</span></label>
+            <label class="pay-channel"><input type="radio" name="pay-channel" value="gcash"><span>GCash</span></label>
+            <label class="pay-channel"><input type="radio" name="pay-channel" value="bank"><span>Bank transfer</span></label>
+            <label class="pay-channel"><input type="radio" name="pay-channel" value="qr"><span>GCash QR</span></label>
+          </div>
+          <p class="pay-hint" id="pay-channel-hint"></p>
+        </fieldset>
+
+        <div class="form-group" id="pay-ref-wrap" hidden>
+          <label class="form-label" for="pay-ref">Reference number</label>
+          <input type="text" class="form-input" id="pay-ref" placeholder="From the GCash or bank receipt, e.g. GC-882104" maxlength="40" autocomplete="off">
+        </div>
+
+        <div class="form-row" id="pay-extra">
+          <div class="form-group">
+            <label class="form-label" for="pay-type">Payment for</label>
+            <select class="form-input" id="pay-type">
+              <option value="tuition">Tuition</option>
+              <option value="misc">Miscellaneous</option>
+              <option value="extracurricular">Extracurricular</option>
+              <option value="enrollment">Upon Enrollment Fee</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pay-notes">Notes (optional)</label>
+            <input type="text" class="form-input" id="pay-notes" placeholder="e.g. Partial payment for May" maxlength="120">
+          </div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn-outline" onclick="closeModal('modal-payment')">Cancel</button>
+        <button type="submit" class="btn-primary" form="pay-form" id="pay-submit">Post payment &amp; print OR</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- MODAL: STUDENT -->
+  <div class="modal-overlay" id="modal-student">
+    <div class="modal modal-lg">
+      <div class="modal-header"><div class="modal-title" id="modal-student-title">Student Record</div><button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-student')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="modal-body" id="modal-student-body"></div>
+      <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-student')">Close</button><button class="btn-primary" id="modal-student-save" onclick="submitStudentForm(null)">Save</button></div>
+    </div>
+  </div>
+  
+  <!-- MODAL: OR -->
+  <div class="modal-overlay" id="modal-or">
+    <div class="modal">
+      <div class="modal-header"><div class="modal-title">Official Receipt</div><button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-or')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="modal-body" id="or-content"></div>
+      <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-or')">Close</button><button class="btn-primary" id="or-print">Print receipt</button></div>
+    </div>
+  </div>
+  
+  <!-- MODAL: VIEW (class programs, teacher schedules; printable) -->
+  <div class="modal-overlay" id="modal-view">
+    <div class="modal modal-xl">
+      <div class="modal-header"><div class="modal-title" id="view-title">View</div><button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-view')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="modal-body" id="view-body"></div>
+      <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-view')">Close</button><button class="btn-primary" id="view-print" onclick="printView()">Print</button></div>
+    </div>
+  </div>
+
+  <!-- MODAL: FORM (teachers, sections) -->
+  <div class="modal-overlay" id="modal-form">
+    <div class="modal modal-lg">
+      <div class="modal-header"><div class="modal-title" id="form-title">Form</div><button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-form')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="modal-body" id="form-body"></div>
+      <div class="modal-footer" id="form-foot"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: USER APPROVALS -->
+  <div class="modal-overlay" id="modal-users">
+    <div class="modal modal-lg">
+      <div class="modal-header"><div class="modal-title">Pending User Approvals</div><button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-users')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+      <div class="modal-body" id="modal-users-body"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-legal"><div class="modal modal-lg"><div class="modal-header"><div class="modal-title" id="legal-title"></div><button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-legal')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="modal-body" id="legal-body"></div></div></div>
+  <!-- MODAL: GCASH QR PAYMENT (PayMongo QR Ph) -->
+  <div class="modal-overlay" id="modal-gcash">
+    <div class="modal gq-modal" role="dialog" aria-modal="true" aria-labelledby="gcash-title">
+      <div class="modal-header">
+        <div class="modal-title" id="gcash-title">Pay with GCash</div>
+        <button class="modal-close" aria-label="Close dialog" onclick="closeModal('modal-gcash')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="modal-body" id="gcash-body"></div>
+      <p class="sr-only" id="gcash-live" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- LOGIN LOADING OVERLAY -->
+  <div class="login-loading-overlay" id="login-loading-overlay">
+    <div class="lload-seal"><div class="lload-ring"></div><span>MTC</span></div>
+    <div class="lload-text" id="lload-text">Preparing your dashboard…</div>
+    <div class="lload-dots" style="margin-top:.6rem"><span></span><span></span><span></span></div>
+  </div>
+  <script src="mtcgs-script.js"></script>
+  <script src="gcash-qr.js"></script>
+  <script src="payment-form.js"></script>
+    </body>
+    </html>  
