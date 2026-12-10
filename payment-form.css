@@ -1,0 +1,170 @@
+/* Record Payment dialog */
+
+.pay-form .form-input,
+.pay-form input[type="number"].form-input {
+  max-width: none;
+}
+
+.pay-student {
+  margin-top: 0.5rem;
+}
+
+
+/* Selected student */
+
+.pay-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--cream);
+  border-radius: var(--radius);
+}
+
+.pay-summary-name {
+  display: block;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.pay-summary-meta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.pay-summary-balance {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.pay-summary-balance span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.pay-summary-balance strong {
+  display: block;
+  font-size: 20px;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-summary-balance small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-2);
+}
+
+.pay-summary.is-paid strong {
+  color: var(--green);
+}
+
+
+/* Amount */
+
+.pay-amount-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pay-amount-row .form-input {
+  flex: 1;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-amount-row button {
+  align-self: stretch;
+  white-space: nowrap;
+}
+
+.pay-hint {
+  margin: 0.4rem 0 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.pay-hint.is-warning {
+  color: #7a4f00;
+  font-weight: 600;
+}
+
+
+/* Payment method */
+
+.pay-channels {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.pay-channels legend {
+  padding: 0;
+}
+
+.pay-channel-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.pay-channel {
+  position: relative;
+}
+
+.pay-channel input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pay-channel span {
+  display: block;
+  padding: 0.6rem 0.4rem;
+  background: #fff;
+  border: 1.5px solid rgba(62, 21, 104, 0.14);
+  border-radius: var(--radius);
+  font-size: 14px;
+  text-align: center;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.pay-channel input:checked + span {
+  background: var(--navy);
+  border-color: var(--navy);
+  font-weight: 600;
+  color: #fff;
+}
+
+.pay-channel input:focus-visible + span {
+  box-shadow: 0 0 0 3px rgba(217, 166, 43, 0.35);
+}
+
+
+/* Narrow screens */
+
+@media (max-width: 520px) {
+  .pay-channel-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pay-summary {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pay-summary-balance {
+    text-align: left;
+  }
+}
